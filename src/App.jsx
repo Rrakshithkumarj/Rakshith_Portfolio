@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 
@@ -53,7 +52,7 @@ const profile = {
   phone: "+91 9742401265",
   github: "https://github.com/Rrakshithkumarj",
   linkedin: "https://www.linkedin.com/",
-  resume: "/Rk-re.pdf",
+  resume: "/Rakshith_Resume.pdf",
 };
 
 const skills = [
@@ -191,7 +190,10 @@ function Navbar() {
   return (
     <nav className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.07] bg-[#080b08]/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-        <a href="#home" className="text-2xl font-black tracking-tighter text-white">
+        <a
+          href="#home"
+          className="text-2xl font-black tracking-tighter text-white"
+        >
           RAKSHITH<span className="text-[#a3ff5f]">.</span>DEV
         </a>
 
@@ -305,7 +307,7 @@ function Hero() {
 
             <a
               href={profile.resume}
-              download="Rakshith_Kumar_Resume.pdf"
+              download="Rakshith_Resume.pdf"
               className="rounded-full border border-white/20 px-7 py-4 font-semibold text-white transition hover:border-[#a3ff5f] hover:text-[#a3ff5f]"
             >
               Download Resume <Download className="ml-1 inline" size={18} />
@@ -331,10 +333,13 @@ function Hero() {
           className="relative mx-auto flex w-full max-w-sm items-center justify-center"
         >
           <div className="absolute inset-0 rounded-full bg-[#a3ff5f]/10 blur-3xl" />
-          <div className="relative flex aspect-square w-full items-center justify-center rounded-[3rem] border border-[#a3ff5f]/20 bg-gradient-to-br from-[#172016] to-[#090c09] shadow-[0_0_80px_rgba(163,255,95,0.08)]">
+          <div className="relative flex aspect-square w-full max-w-[380px] items-center justify-center rounded-[3rem] border border-[#a3ff5f]/20 bg-gradient-to-br from-[#172016] to-[#090c09] shadow-[0_0_80px_rgba(163,255,95,0.08)]">
             <div className="absolute inset-5 rounded-[2.5rem] border border-white/[0.06]" />
             <div className="text-center">
-              <p className="text-8xl font-black tracking-tighter text-white sm:text-5xl">
+              <p
+                className="font-black tracking-tighter text-white text-center whitespace-nowrap"
+                style={{ fontSize: "56px", lineHeight: 1.1 }}
+              >
                 RAKSHITH<span className="text-[#a3ff5f]">.</span>
               </p>
               <p className="mt-4 text-xs font-semibold uppercase tracking-[0.4em] text-gray-500">
@@ -383,18 +388,19 @@ function About() {
           <div>
             <h3 className="text-2xl font-bold leading-relaxed text-white sm:text-3xl">
               I enjoy turning ideas into{" "}
-              <span className="text-[#a3ff5f]">practical digital solutions.</span>
+              <span className="text-[#a3ff5f]">
+                practical digital solutions.
+              </span>
             </h3>
             <p className="mt-7 leading-8 text-gray-400">
-              I'm Rakshith Kumar, a BCA student specializing in Computer
-              Science and Information Technology. My interests include
-              full-stack development, backend systems, databases and user
-              interface design.
+              I'm Rakshith Kumar, a BCA student specializing in Computer Science
+              and Information Technology. My interests include full-stack
+              development, backend systems, databases and user interface design.
             </p>
             <p className="mt-5 leading-8 text-gray-400">
               I enjoy learning by building projects, experimenting with
-              technologies and understanding how complete applications work
-              from frontend to backend.
+              technologies and understanding how complete applications work from
+              frontend to backend.
             </p>
             <a
               href="#contact"
@@ -423,7 +429,10 @@ function About() {
 
 function Skills() {
   return (
-    <section id="skills" className="border-y border-white/[0.06] bg-[#0b0f0b] px-6 py-28 lg:px-10">
+    <section
+      id="skills"
+      className="border-y border-white/[0.06] bg-[#0b0f0b] px-6 py-28 lg:px-10"
+    >
       <div className="mx-auto max-w-7xl">
         <SectionTitle
           label="02 / Technical Skills"
@@ -575,7 +584,10 @@ function Education() {
   };
 
   return (
-    <section id="education" className="border-y border-white/[0.06] bg-[#0b0f0b] px-6 py-28 lg:px-10">
+    <section
+      id="education"
+      className="border-y border-white/[0.06] bg-[#0b0f0b] px-6 py-28 lg:px-10"
+    >
       <div className="mx-auto max-w-7xl">
         <SectionTitle
           label="04 / Education"
@@ -603,9 +615,7 @@ function Education() {
 
               <p className="mt-3 text-gray-300">{item.institution}</p>
 
-              <p className="mt-4 leading-7 text-gray-500">
-                {item.description}
-              </p>
+              <p className="mt-4 leading-7 text-gray-500">{item.description}</p>
             </div>
           ))}
 
@@ -764,7 +774,10 @@ function Experience() {
 
 function Contact() {
   return (
-    <section id="contact" className="border-t border-white/[0.06] bg-[#0b0f0b] px-6 py-28 lg:px-10">
+    <section
+      id="contact"
+      className="border-t border-white/[0.06] bg-[#0b0f0b] px-6 py-28 lg:px-10"
+    >
       <div className="mx-auto max-w-7xl">
         <SectionTitle
           label="06 / Contact"
@@ -854,7 +867,10 @@ function Footer() {
   return (
     <footer className="border-t border-white/[0.07] px-6 py-8 lg:px-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <a href="#home" className="text-xl font-black tracking-tighter text-white">
+        <a
+          href="#home"
+          className="text-xl font-black tracking-tighter text-white"
+        >
           RAKSHITH<span className="text-[#a3ff5f]">.</span>DEV
         </a>
         <p className="text-center text-sm text-gray-500">
