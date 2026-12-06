@@ -1,16 +1,19 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 
-
-// Local lightweight icons: no lucide-react dependency or named-export errors.
+// Local lightweight icons
 function makeIcon(symbol) {
   return function LocalIcon({ size = 24, className = "" }) {
     return (
       <span
         aria-hidden="true"
         className={`inline-flex shrink-0 items-center justify-center font-semibold leading-none ${className}`}
-        style={{ width: size, height: size, fontSize: Math.max(12, size * 0.78) }}
+        style={{
+          width: size,
+          height: size,
+          fontSize: Math.max(12, size * 0.78),
+        }}
       >
         {symbol}
       </span>
@@ -24,6 +27,7 @@ const X = makeIcon("×");
 const ArrowUpRight = makeIcon("↗");
 const Linkedin = makeIcon("in");
 const Mail = makeIcon("✉");
+const Phone = makeIcon("☎");
 const MapPin = makeIcon("⌖");
 const GraduationCap = makeIcon("▱");
 const BriefcaseBusiness = makeIcon("▣");
@@ -46,9 +50,10 @@ const profile = {
   role: "Full Stack Developer",
   location: "Bengaluru, India",
   email: "rakshithjohnrk@gmaill.com",
+  phone: "+91 9742401265",
   github: "https://github.com/Rrakshithkumarj",
   linkedin: "https://www.linkedin.com/",
-  resume: "#",
+  resume: "/Rk-re.pdf",
 };
 
 const skills = [
@@ -100,7 +105,7 @@ const projects = [
     name: "Event Engineers",
     type: "Event Management System",
     description:
-      "An integrated event manaagement and business operations system with public-facing pages and dedicated administration and worker interfaces.",
+      "An integrated event management and business operations system with public-facing pages and dedicated administration and worker interfaces.",
     technologies: ["React", "Django", "PostgreSQL", "Android"],
     status: "In Development",
     icon: Globe,
@@ -136,16 +141,19 @@ const certifications = [
     name: "AWS Cloud Practitioner Essentials",
     provider: "Amazon Web Services",
     detail: "Cloud computing fundamentals",
+    file: "/certificates/aws-cloud-practitioner-essentials.pdf",
   },
   {
     name: "Artificial Intelligence and Machine Learning using Python",
     provider: "Amazon Web Services",
     detail: "Cloud computing fundamentals",
+    file: "/certificates/ai-ml-python.pdf",
   },
   {
     name: "UI/UX Designing",
     provider: "Amazon Web Services",
     detail: "Cloud computing fundamentals",
+    file: "/certificates/ui-ux-designing.pdf",
   },
 ];
 
@@ -184,7 +192,7 @@ function Navbar() {
     <nav className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.07] bg-[#080b08]/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
         <a href="#home" className="text-2xl font-black tracking-tighter text-white">
-          RK<span className="text-[#a3ff5f]">.</span>DEV
+          RAKSHITH<span className="text-[#a3ff5f]">.</span>DEV
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -278,11 +286,29 @@ function Hero() {
             >
               Explore My Work <ArrowUpRight className="ml-2 inline" size={18} />
             </a>
+
             <a
               href="#contact"
               className="rounded-full border border-white/20 px-7 py-4 font-semibold text-white transition hover:border-[#a3ff5f] hover:text-[#a3ff5f]"
             >
               Contact Me
+            </a>
+
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-[#a3ff5f]/40 px-7 py-4 font-semibold text-[#a3ff5f] transition hover:bg-[#a3ff5f] hover:text-black"
+            >
+              View Resume <ArrowUpRight className="ml-1 inline" size={18} />
+            </a>
+
+            <a
+              href={profile.resume}
+              download="Rakshith_Kumar_Resume.pdf"
+              className="rounded-full border border-white/20 px-7 py-4 font-semibold text-white transition hover:border-[#a3ff5f] hover:text-[#a3ff5f]"
+            >
+              Download Resume <Download className="ml-1 inline" size={18} />
             </a>
           </div>
 
@@ -308,8 +334,8 @@ function Hero() {
           <div className="relative flex aspect-square w-full items-center justify-center rounded-[3rem] border border-[#a3ff5f]/20 bg-gradient-to-br from-[#172016] to-[#090c09] shadow-[0_0_80px_rgba(163,255,95,0.08)]">
             <div className="absolute inset-5 rounded-[2.5rem] border border-white/[0.06]" />
             <div className="text-center">
-              <p className="text-8xl font-black tracking-tighter text-white sm:text-9xl">
-                RK<span className="text-[#a3ff5f]">.</span>
+              <p className="text-8xl font-black tracking-tighter text-white sm:text-5xl">
+                RAKSHITH<span className="text-[#a3ff5f]">.</span>
               </p>
               <p className="mt-4 text-xs font-semibold uppercase tracking-[0.4em] text-gray-500">
                 Developer Portfolio
@@ -514,6 +540,40 @@ function Projects() {
 }
 
 function Education() {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const [toast, setToast] = useState("");
+
+  useEffect(() => {
+    if (!toast) return;
+
+    const timer = setTimeout(() => {
+      setToast("");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => {
+    if (!selectedCertificate) return;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setSelectedCertificate(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [selectedCertificate]);
+
+  const openCertificate = (certificate) => {
+    setSelectedCertificate(certificate);
+    setToast("Certificate opened successfully");
+  };
+
   return (
     <section id="education" className="border-y border-white/[0.06] bg-[#0b0f0b] px-6 py-28 lg:px-10">
       <div className="mx-auto max-w-7xl">
@@ -532,29 +592,136 @@ function Education() {
               <div className="mb-6 inline-flex rounded-xl bg-[#a3ff5f]/10 p-4 text-[#a3ff5f]">
                 <GraduationCap size={28} />
               </div>
-              <p className="text-sm font-semibold text-[#a3ff5f]">{item.period}</p>
-              <h3 className="mt-3 text-2xl font-bold text-white">{item.degree}</h3>
+
+              <p className="text-sm font-semibold text-[#a3ff5f]">
+                {item.period}
+              </p>
+
+              <h3 className="mt-3 text-2xl font-bold text-white">
+                {item.degree}
+              </h3>
+
               <p className="mt-3 text-gray-300">{item.institution}</p>
-              <p className="mt-4 leading-7 text-gray-500">{item.description}</p>
+
+              <p className="mt-4 leading-7 text-gray-500">
+                {item.description}
+              </p>
             </div>
           ))}
 
           {certifications.map((item) => (
-            <div
+            <button
               key={item.name}
-              className="rounded-3xl border border-white/10 bg-[#101510] p-8"
+              type="button"
+              onClick={() => openCertificate(item)}
+              className="group rounded-3xl border border-white/10 bg-[#101510] p-8 text-left transition hover:border-[#a3ff5f]/40"
             >
               <div className="mb-6 inline-flex rounded-xl bg-[#a3ff5f]/10 p-4 text-[#a3ff5f]">
                 <Sparkles size={27} />
               </div>
-              <p className="text-sm font-semibold text-[#a3ff5f]">Certification</p>
-              <h3 className="mt-3 text-2xl font-bold text-white">{item.name}</h3>
+
+              <p className="text-sm font-semibold text-[#a3ff5f]">
+                Certification
+              </p>
+
+              <h3 className="mt-3 text-2xl font-bold text-white">
+                {item.name}
+              </h3>
+
               <p className="mt-3 text-gray-300">{item.provider}</p>
+
               <p className="mt-4 text-gray-500">{item.detail}</p>
-            </div>
+
+              <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#a3ff5f]">
+                View Certificate
+                <ArrowUpRight size={17} />
+              </div>
+            </button>
           ))}
         </div>
       </div>
+
+      {/* Toast Notification */}
+      {toast && (
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 25 }}
+          className="fixed bottom-8 right-6 z-[120] flex items-center gap-3 rounded-2xl border border-[#a3ff5f]/30 bg-[#101710] px-6 py-4 text-white shadow-2xl"
+          role="status"
+        >
+          <CheckCircle2 size={22} className="text-[#a3ff5f]" />
+          <span className="text-sm font-medium">{toast}</span>
+        </motion.div>
+      )}
+
+      {/* Certificate Preview Modal */}
+      {selectedCertificate && (
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          onClick={() => setSelectedCertificate(null)}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#a3ff5f]/20 bg-[#101510] shadow-[0_0_60px_rgba(163,255,95,0.08)]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 p-5">
+              <div>
+                <h3 className="font-bold text-white">
+                  {selectedCertificate.name}
+                </h3>
+                <p className="mt-1 text-xs text-gray-500">
+                  {selectedCertificate.provider}
+                </p>
+              </div>
+
+              <button
+                onClick={() => setSelectedCertificate(null)}
+                className="rounded-xl border border-white/10 p-2 text-gray-400 transition hover:border-red-400 hover:text-red-400"
+                aria-label="Close certificate"
+              >
+                <X size={22} />
+              </button>
+            </div>
+
+            <div className="min-h-[350px] flex-1 bg-white">
+              <iframe
+                src={selectedCertificate.file}
+                title={selectedCertificate.name}
+                className="h-[65vh] w-full"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 p-5">
+              <span className="text-sm text-[#a3ff5f]">
+                Certificate preview
+              </span>
+
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={selectedCertificate.file}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#a3ff5f] hover:text-[#a3ff5f]"
+                >
+                  Open PDF ↗
+                </a>
+
+                <a
+                  href={selectedCertificate.file}
+                  download
+                  className="rounded-full bg-[#a3ff5f] px-5 py-3 text-sm font-bold text-black transition hover:bg-white"
+                >
+                  Download Certificate ↓
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </section>
   );
 }
@@ -638,6 +805,18 @@ function Contact() {
             </a>
 
             <a
+              href={`tel:${profile.phone.replace(/\s/g, "")}`}
+              className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition hover:border-[#a3ff5f]/40"
+            >
+              <Phone className="text-[#a3ff5f]" size={23} />
+              <div>
+                <p className="text-sm text-gray-500">Phone</p>
+                <p className="mt-1 text-white">{profile.phone}</p>
+              </div>
+              <ArrowUpRight className="ml-auto text-gray-500" size={19} />
+            </a>
+
+            <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
@@ -676,7 +855,7 @@ function Footer() {
     <footer className="border-t border-white/[0.07] px-6 py-8 lg:px-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
         <a href="#home" className="text-xl font-black tracking-tighter text-white">
-          RK<span className="text-[#a3ff5f]">.</span>DEV
+          RAKSHITH<span className="text-[#a3ff5f]">.</span>DEV
         </a>
         <p className="text-center text-sm text-gray-500">
           © {new Date().getFullYear()} Rakshith Kumar. Built with passion.
