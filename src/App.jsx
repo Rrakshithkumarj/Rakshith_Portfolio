@@ -140,19 +140,19 @@ const certifications = [
     name: "AWS Cloud Practitioner Essentials",
     provider: "Amazon Web Services",
     detail: "Cloud computing fundamentals",
-    file: "/certificates/aws-cloud-practitioner-essentials.pdf",
+    file: "/certificates/AWS.pdf",
   },
   {
     name: "Artificial Intelligence and Machine Learning using Python",
     provider: "Amazon Web Services",
     detail: "Cloud computing fundamentals",
-    file: "/certificates/ai-ml-python.pdf",
+    file: "/certificates/AI and ML.pdf",
   },
   {
     name: "UI/UX Designing",
     provider: "Amazon Web Services",
     detail: "Cloud computing fundamentals",
-    file: "/certificates/ui-ux-designing.pdf",
+    file: "/certificates/UIUX.pdf",
   },
 ];
 
